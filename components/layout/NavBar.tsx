@@ -32,11 +32,11 @@ export default function NavBar() {
       setIsOpen(false);
       return;
     }
-    
+
     // For other links, handle smooth scrolling
     e.preventDefault();
     setIsOpen(false);
-    
+
     // Check if it's a special "More About Me" link
     if (href === "#footer") {
       // Scroll to footer
@@ -47,11 +47,11 @@ export default function NavBar() {
       }
       return;
     }
-    
+
     // Extract hash from href (e.g., "/#projects" -> "projects")
     const hash = href.split('#')[1];
     if (!hash) return;
-    
+
     const el = document.getElementById(hash);
     if (el) {
       const y = el.getBoundingClientRect().top + window.pageYOffset - NAV_HEIGHT;
@@ -64,7 +64,7 @@ export default function NavBar() {
 
   const menuVariants = {
     open: {
-      clipPath: `circle(100% at 90% 2rem)`,
+      clipPath: `circle(150% at 50% 50%)`, // Full coverage from center
       transition: {
         type: "spring",
         stiffness: 20,
@@ -72,7 +72,7 @@ export default function NavBar() {
       }
     },
     closed: {
-      clipPath: "circle(0% at 90% 2rem)",
+      clipPath: "circle(0% at 50% 50%)",
       transition: {
         delay: 0.5,
         type: "spring",
@@ -109,15 +109,18 @@ export default function NavBar() {
   };
 
   return (
-    <div className="fixed top-0 w-full z-20 backdrop-blur bg-base-100/0 ">
+    <div className="fixed top-0 w-full z-40 backdrop-blur bg-base-100/0 ">
       <motion.nav
         initial={false}
         animate={isOpen ? "open" : "closed"}
         className="fixed inset-0 z-50 h-screen w-screen lg:hidden"
+        style={{ pointerEvents: isOpen ? 'auto' : 'none' }} // Disable pointer events when closed
       >
         <motion.div
           variants={menuVariants}
           className="absolute inset-0 h-full w-full bg-base-100"
+          style={{ opacity: isOpen ? 1 : 0 }} // Ensure visual hiding when closed
+          onClick={toggleMenu} // Close menu when clicking on the background
         />
         <motion.ul
           variants={listVariants}
@@ -155,6 +158,24 @@ export default function NavBar() {
             </Link>
           </motion.li>
         </motion.ul>
+        {/* Close button positioned in the same place as the hamburger menu - only show when menu is open */}
+        {isOpen && (
+          <motion.button
+            onClick={toggleMenu}
+            className="absolute top-4 right-4 lg:hidden text-2xl text-foreground z-50 w-10 h-10 flex items-center justify-center"
+            aria-label="Close menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <Image
+              src="/assets/close.svg"
+              alt="close"
+              width={24}
+              height={24}
+            />
+          </motion.button>
+        )}
       </motion.nav>
 
       <div className="mx-auto max-w-7xl px-4 py-2 flex justify-between items-center">
@@ -193,7 +214,7 @@ export default function NavBar() {
         </div>
 
         {/* Mobile Menu Toggle */}
-        <button onClick={toggleMenu} className="relative z-50 lg:hidden text-accent">
+        <button onClick={toggleMenu} className="relative z-30 lg:hidden text-accent">
           <Image
             src={isOpen ? "/assets/close.svg" : "/assets/menu.svg"}
             alt="menu"

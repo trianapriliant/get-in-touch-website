@@ -102,7 +102,7 @@ export default function About() {
                         "Build your personal website brand with simple, clean visual with mini portfolios to social media templates that reflect your skills and style."
                       )}
                       {activeOption === 'Events' && (
-                        "Digital invitations, e-certificates, flyers, and promotional materials for your seminars, workshops, or community events — tailored to your needs."
+                        "Digital invitations, e-certificates, flyers, and promotional materials for your seminars, workshops, or community events tailored to your needs."
                       )}
                       {activeOption === 'Projects' && (
                         "Got a creative idea or side project? I can help you turn it into visuals that are simple, effective, and ready to use."

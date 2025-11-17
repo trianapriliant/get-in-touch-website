@@ -6,10 +6,10 @@ import Link from "next/link"
 import { projects } from "@/data/projects"
 
 // Kategori tab
-const categories = ["Product", "Website", "UI/UX", "Banner"]
+const categories = ["Website", "Product", "UI/UX", "Banner"]
 
 export default function ProjectGallery() {
-  const [activeCategory, setActiveCategory] = useState<string>("Product")
+  const [activeCategory, setActiveCategory] = useState<string>("Website")
 
   const filteredProjects = projects.filter((p) => p.category === activeCategory)
 

@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer id="footer" className="bg-background text-foreground border-accent/30 dark:border-accent/30 mt-auto">
+    <footer id="footer" className="bg-background text-foreground border-accent/30 dark:border-accent/30 mt-auto z-30">
       <div className="max-w-7xl mx-auto px-4 py-12 pl-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* About Section */}
