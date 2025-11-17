@@ -143,7 +143,6 @@ body {
 }
 
 html {
-  scroll-behavior: smooth;
   /* pastikan ini sesuai NAV_HEIGHT */
   scroll-padding-top: 72px;
 }
