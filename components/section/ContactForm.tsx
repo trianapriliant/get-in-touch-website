@@ -1,90 +1,39 @@
+import { ArrowUpRight, Mail } from 'lucide-react';
+
 export default function ContactForm() {
   return (
-    <div>
-      <div className="container mx-auto px-4 text-center">
-        <h2 className="text-4xl font-bold mb-8 text-foreground">
-          Contact Me
-        </h2>
+    <section id="contact" className="contact-section section-block" aria-labelledby="contact-title">
+      <div className="section-shell contact-grid">
+        <div className="contact-copy">
+          <span className="section-index">04 / Contact</span>
+          <h2 id="contact-title">Have something worth making?</h2>
+          <p>
+            Tell me what you are building, where it currently stands, and what a
+            successful outcome looks like. I&apos;ll reply with a thoughtful next step.
+          </p>
+          <a href="mailto:trianaprilinto3@gmail.com" className="contact-email">
+            <Mail size={17} /> trianaprilinto3@gmail.com
+          </a>
+        </div>
+
+        <form action="https://formspree.io/f/xldbdjzj" method="POST" className="contact-form">
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your name" autoComplete="name" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" autoComplete="email" required />
+          </label>
+          <label>
+            <span>Project</span>
+            <textarea name="message" rows={5} placeholder="A little about the idea, scope, and timeline…" required />
+          </label>
+          <button type="submit" className="button-primary form-submit">
+            Send project note <ArrowUpRight size={16} />
+          </button>
+        </form>
       </div>
-      <form
-        action="https://formspree.io/f/xldbdjzj"
-        method="POST"
-        className="max-w-md mx-auto text-left 
-                   bg-background/80 dark:bg-background/80 
-                   backdrop-blur-sm p-6 rounded-xl shadow-md 
-                   border border-accent/30 dark:border-accent/30"
-      >
-        <div className="mb-5">
-          <label htmlFor="name" className="block text-sm font-medium text-foreground/90 mb-1">
-            Your Name
-          </label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            placeholder="Enter your name"
-            required
-            className="w-full px-4 py-2 
-                       bg-transparent border 
-                       border-accent/30 
-                       rounded-lg 
-                       text-foreground 
-                       placeholder-foreground/50 
-                       focus:outline-none focus:ring-2 focus:ring-accent transition"
-          />
-        </div>
-
-        <div className="mb-5">
-          <label htmlFor="email" className="block text-sm font-medium text-foreground/90 mb-1">
-            Email Address
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="you@example.com"
-            required
-            className="w-full px-4 py-2 
-                       bg-transparent border 
-                       border-accent/30 
-                       rounded-lg 
-                       text-foreground 
-                       placeholder-foreground/50 
-                       focus:outline-none focus:ring-2 focus:ring-accent transition"
-          />
-        </div>
-
-        <div className="mb-6">
-          <label htmlFor="message" className="block text-sm font-medium text-foreground/90 mb-1">
-            Message
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows={4}
-            placeholder="Tell me about your project..."
-            required
-            className="w-full px-4 py-2 
-                       bg-transparent border 
-                       border-accent/30 
-                       rounded-lg 
-                       text-foreground 
-                       placeholder-foreground/50 
-                       focus:outline-none focus:ring-2 focus:ring-accent transition resize-none"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="w-full 
-                     bg-accent text-accent-contrast
-                     font-semibold py-2 px-4 rounded-lg 
-                     hover:bg-accent-strong hover:text-accent-contrast
-                     transition btn btn-outline border-accent/30"
-        >
-          Send Message
-        </button>
-      </form>
-    </div>
+    </section>
   );
 }

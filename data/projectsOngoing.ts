@@ -1,62 +1,70 @@
-// Data proyek yang sedang berlangsung
-export const ongoingProjectsData = [
+export type WorkInProgress = {
+  id: number;
+  title: string;
+  descriptor: string;
+  status: string;
+  description: string;
+  tone: 'mint' | 'violet' | 'amber' | 'blue' | 'rose' | 'lime' | 'pixel';
+};
+
+export const ongoingProjectsData: WorkInProgress[] = [
   {
     id: 1,
-    title: 'E-Commerce Platform Redesign',
-    client: 'FashionHub Inc.',
-    status: 'In Progress',
-    progress: 75,
-    description: 'Complete redesign of the e-commerce platform with focus on mobile-first experience and improved checkout flow.',
-    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Node.js'],
-    startDate: 'Jan 2023',
-    estimatedCompletion: 'May 2023',
-    teamSize: 5,
-    role: 'Lead Frontend Developer'
+    title: 'Hazel',
+    descriptor: 'English learning app',
+    status: 'In development',
+    description: 'A focused mobile experience for building English skills through approachable, everyday learning.',
+    tone: 'violet',
   },
   {
     id: 2,
-    title: 'Healthcare Dashboard',
-    client: 'MediCare Systems',
-    status: 'Planning',
-    progress: 15,
-    description: 'Development of a comprehensive dashboard for healthcare professionals to monitor patient data and analytics.',
-    technologies: ['React', 'D3.js', 'Firebase', 'Material-UI'],
-    startDate: 'Mar 2023',
-    estimatedCompletion: 'Sep 2023',
-    teamSize: 3,
-    role: 'UI/UX Designer & Developer'
+    title: 'Medicat',
+    descriptor: 'Medication app',
+    status: 'In development',
+    description: 'A medication companion designed to make routines, schedules, and important reminders easier to follow.',
+    tone: 'blue',
   },
   {
     id: 3,
-    title: 'SaaS Analytics Tool',
-    client: 'DataInsights Co.',
-    status: 'Development',
-    progress: 45,
-    description: 'Building a SaaS platform for business analytics with real-time data visualization capabilities.',
-    technologies: ['Vue.js', 'Express', 'MongoDB', 'Chart.js'],
-    startDate: 'Feb 2023',
-    estimatedCompletion: 'Jun 2023',
-    teamSize: 4,
-    role: 'Full Stack Developer'
-  }
+    title: 'Parallel',
+    descriptor: 'Multi-timer app',
+    status: 'In development',
+    description: 'A flexible multi-timer for running several activities side by side without losing context.',
+    tone: 'amber',
+  },
 ];
 
-// Data kolaborasi
-export const collaborationsData = [
+export const microProjectsData: WorkInProgress[] = [
   {
-    id: 1,
-    partner: 'DesignStudio Pro',
-    project: 'UI Design System',
-    status: 'Active',
-    contribution: 'Frontend Development',
-    duration: '6 months'
+    id: 4,
+    title: 'Translate Bar',
+    descriptor: 'macOS menu bar utility',
+    status: 'Micro project',
+    description: 'Quick translation access that stays close without interrupting the current workflow.',
+    tone: 'mint',
   },
   {
-    id: 2,
-    partner: 'TechGurus Agency',
-    project: 'Enterprise Portal',
-    status: 'Active',
-    contribution: 'Technical Consulting',
-    duration: 'Ongoing'
-  }
+    id: 5,
+    title: 'KaraokeBee',
+    descriptor: 'Lyrics menu bar app',
+    status: 'Micro project',
+    description: 'A small macOS menu bar companion for following karaoke lyrics while music plays.',
+    tone: 'rose',
+  },
+  {
+    id: 6,
+    title: 'PomoBar',
+    descriptor: 'Pomodoro menu bar timer',
+    status: 'Micro project',
+    description: 'A quiet focus timer designed to live in the macOS menu bar and stay out of the way.',
+    tone: 'lime',
+  },
+  {
+    id: 7,
+    title: 'Kirana Grove',
+    descriptor: 'Pixel game experiment',
+    status: 'Micro project',
+    description: 'A playful pixel-game experiment exploring atmosphere, movement, and small interactive worlds.',
+    tone: 'pixel',
+  },
 ];

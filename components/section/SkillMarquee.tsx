@@ -1,70 +1,62 @@
-'use client'
 import Image from 'next/image';
+import { skillsBottom, skillsTop } from '@/data/skills';
 
-interface Skill {
+type DisplaySkill = {
   name: string;
   src?: string;
   color?: string;
-}
+};
 
-interface SkillMarqueeProps {
-  skills: Skill[];
+const defaultGroups = [
+  { title: 'Build', skills: skillsTop },
+  { title: 'Create', skills: skillsBottom },
+];
+
+type SkillMarqueeProps = {
+  skills?: DisplaySkill[];
   direction?: 'right' | 'left';
-}
+};
 
-export default function SkillMarquee({ skills, direction = 'left' }: SkillMarqueeProps) {
+export default function SkillMarquee({ skills, direction }: SkillMarqueeProps = {}) {
+  const groups = skills
+    ? [{ title: direction === 'right' ? 'Build' : 'Create', skills }]
+    : defaultGroups;
+
   return (
-  <div>
-    <div className="w-full overflow-hidden whitespace-nowrap bg-background/10 py-4">
-      <div
-        className={`flex w-max gap-5 px-4 ${
-          direction === 'right' ? 'animate-marquee-right' : 'animate-marquee-left'
-        }`}
-      >
-        {[...skills, ...skills, ...skills].map((skill, index) => (
-          <div
-            key={`${skill.name}-${index}`}
-            className="flex items-center gap-2 px-5 py-2 rounded-3xl bg-background/50 text-foreground shadow-[0_4px_12px_rgba(0,0,0,0.1)] hover:shadow-[0_5px_16px_rgba(0,0,0,0.2)] transition-all border border-accent/20 backdrop-blur-sm"
-          >
-            {skill.src && (
-              <Image
-                src={skill.src}
-                alt={skill.name}
-                width={30}
-                height={30}
-                className="object-contain drop-shadow-sm"
-              />
-            )}
-            <span className="text-base font-medium tracking-wide">{skill.name}</span>
+    <section id="stack" className="stack-section section-block" aria-labelledby="stack-title">
+      <div className="section-shell">
+        <div className="section-heading-row compact">
+          <div>
+            <span className="section-index">03 / Toolkit</span>
+            <h2 id="stack-title">Tools change. Curiosity stays.</h2>
           </div>
-        ))}
-      </div>
+          <p>A working set of technologies and creative tools—not a checklist.</p>
+        </div>
 
-      <style jsx>{`
-        .animate-marquee-left {
-          animation: marquee-left 60s linear infinite;
-        }
-        .animate-marquee-right {
-          animation: marquee-right 60s linear infinite;
-        }
-        @keyframes marquee-left {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-33.33%);
-          }
-        }
-        @keyframes marquee-right {
-          0% {
-            transform: translateX(-33.33%);
-          }
-          100% {
-            transform: translateX(0);
-          }
-        }
-      `}</style>
-    </div>
-  </div>
+        <div className="stack-groups">
+          {groups.map((group) => (
+            <div key={group.title} className="stack-group">
+              <h3>{group.title}</h3>
+              <div className="stack-list">
+                {group.skills.map((skill) => (
+                  <div key={skill.name} className="stack-item">
+                    {skill.src && (
+                      <Image
+                        src={skill.src}
+                        alt=""
+                        width={24}
+                        height={24}
+                        className="stack-icon"
+                      />
+                    )}
+                    <span>{skill.name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

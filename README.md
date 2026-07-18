@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Website portfolio berbasis Next.js 15, React 19, TypeScript, Tailwind CSS 4, dan
+Framer Motion. Konten utama dipisahkan dari komponen agar data proyek,
+pengalaman, pendidikan, sertifikat, dan skill mudah diperbarui.
 
-First, run the development server:
+## Menjalankan secara lokal
+
+Gunakan Node.js 20 LTS. File `.nvmrc` sudah disediakan untuk pengguna `nvm`.
 
 ```bash
+nvm use
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000). Jika `nvm use` belum dapat
+menemukan Node 20, jalankan `nvm install` terlebih dahulu.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> Node 25 tidak direkomendasikan untuk versi Next.js yang digunakan proyek ini
+> karena Web Storage eksperimentalnya dapat menyebabkan error saat development.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pemeriksaan sebelum commit
 
-## Learn More
+```bash
+npm run lint
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+Kedua perintah tersebut juga memeriksa TypeScript. Build menghasilkan seluruh
+halaman sebagai konten statis.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Lokasi yang sering diperbarui
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `data/projects.ts` — proyek yang sudah selesai
+- `data/projectsOngoing.ts` — proyek yang masih berjalan
+- `data/experience.ts` — pengalaman
+- `data/education.ts` — pendidikan
+- `data/certificates.ts` — sertifikat
+- `data/skills.ts` — daftar skill
+- `data/siteMetadata.ts` — identitas dan metadata situs
+- `public/images/` — gambar profil, proyek, sertifikat, dan skill
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Halaman berada di `app/`, komponen reusable di `components/`, dan styling global
+di `styles/globals.css`.

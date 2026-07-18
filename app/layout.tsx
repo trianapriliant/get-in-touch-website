@@ -3,8 +3,13 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
 export const metadata = {
-  title: 'Treean',
-  description: 'Portfolio Website',
+  title: 'Trian Aprilianto — Designer & Developer',
+  description: 'Selected digital products, interfaces, and visual experiments by Trian Aprilianto.',
+}
+
+export const viewport = {
+  colorScheme: 'dark',
+  themeColor: '#000000',
 }
 
 export default function RootLayout({
@@ -13,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" data-theme="dark">
       <body>
         {children}
         <Analytics />

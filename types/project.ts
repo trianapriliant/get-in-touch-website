@@ -5,5 +5,14 @@ export interface Project {
   image: string
   link: string
   sizeClass: string
-  category: string  // ⬅️ kategori baru
+  category: string
+  visual: 'ollo' | 'timeblck' | 'stalll' | 'invoice'
+  links: {
+    label: string
+    href: string
+  }[]
+  metrics?: {
+    value: string
+    label: string
+  }[]
 }

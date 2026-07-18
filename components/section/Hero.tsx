@@ -1,67 +1,83 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import dynamic from 'next/dynamic';
 
-const words = ["Developer", "Modder", "Creator", "Freelancer"];
+const LiquidEther = dynamic(() => import('@/components/visual/LiquidEther'), {
+  ssr: false,
+});
 
 export default function Hero() {
-  const [text, setText] = useState("");
-  const [index, setIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  // tinggi navbar dalam px — sesuaikan
-  const NAV_HEIGHT = 72;
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const y = el.getBoundingClientRect().top + window.pageYOffset - NAV_HEIGHT - 12;
-    window.scrollTo({ top: y, behavior: "smooth" });
-  };
-
-  // typing effect
-  useEffect(() => {
-    const currentWord = words[index % words.length];
-    const typingSpeed = isDeleting ? 50 : 100;
-
-    const timeout = setTimeout(() => {
-      const updatedText = isDeleting
-        ? currentWord.substring(0, text.length - 1)
-        : currentWord.substring(0, text.length + 1);
-
-      setText(updatedText);
-
-      if (!isDeleting && updatedText === currentWord) {
-        setTimeout(() => setIsDeleting(true), 1500);
-      } else if (isDeleting && updatedText === "") {
-        setIsDeleting(false);
-        setIndex((prev) => (prev + 1) % words.length);
-      }
-    }, typingSpeed);
-
-    return () => clearTimeout(timeout);
-  }, [text, isDeleting, index]);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <div className="relative w-full h-screen flex items-center justify-center overflow-hidden">
-      {/* ISI HERO */}
-      <div className="text-center">
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 mx-4">
-          Designer <br />
-          + <span className="text-accent">{text}</span>
-          <span className="animate-pulse">|</span>
-        </h1>
-        <p className="text-lg md:text-xl text-foreground/80 mb-8 mx-6">
-          Offering custom web design and development - along with a range of small to medium creative digital projects.
-        </p>
-        <button
-          onClick={() => scrollToSection("about")}
-          className="btn bg-accent text-accent-contrast hover:bg-accent-strong rounded-3xl border border-foreground/10 dark:border-transparent px-6 py-2"
-          aria-label="Scroll to about"
-        >
-          Dive in
-        </button>
+    <section id="top" className="hero-section" aria-labelledby="hero-title">
+      <div className="hero-liquid" aria-hidden="true">
+        {!reduceMotion && (
+          <LiquidEther
+            colors={['#2af5d2', '#0c8f7c', '#8cf7e5']}
+            mouseForce={14}
+            cursorSize={92}
+            resolution={0.34}
+            iterationsPoisson={20}
+            iterationsViscous={18}
+            autoDemo
+            autoSpeed={0.28}
+            autoIntensity={1.4}
+            autoResumeDelay={2400}
+          />
+        )}
       </div>
-    </div>
+      <div className="hero-vignette" aria-hidden="true" />
+
+      <div className="section-shell hero-content">
+        <motion.div
+          className="hero-kicker"
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
+        >
+          <span className="availability-dot" aria-hidden="true" />
+          Available for selected projects
+        </motion.div>
+
+        <motion.h1
+          id="hero-title"
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.72, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        >
+          I design digital products{' '}
+          <span>and build what makes them work.</span>
+        </motion.h1>
+
+        <motion.div
+          className="hero-bottom"
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.2 }}
+        >
+          <p>
+            Designer and developer focused on useful interfaces, thoughtful systems,
+            and visual experiments for the web.
+          </p>
+          <div className="hero-actions">
+            <a href="#work" className="button-primary">
+              Explore selected work <ArrowDown size={16} />
+            </a>
+            <a href="#contact" className="button-secondary">
+              Let&apos;s work together <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </motion.div>
+
+        <div className="hero-meta" aria-label="Profile summary">
+          <span>Based in Indonesia</span>
+          <span>Design · Development · Creative technology</span>
+          <span>Scroll to explore ↓</span>
+        </div>
+      </div>
+    </section>
   );
 }
